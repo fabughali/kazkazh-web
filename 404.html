@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kazkazh</title><link rel="icon" href="/favicon.ico?v=2"><script>
+var p = location.pathname.split('/')[1];
+var apps = ['client', 'admin', 'vendor', 'driver'];
+var app = '/' + (apps.indexOf(p) >= 0 ? p : 'client') + '/';
+if (apps.indexOf(p) < 0) location.replace(app + location.hash);
+else fetch(app).then(function (r) { return r.text(); }).then(function (html) {
+  // The app itself at this address, so that a shared link (/client/page/terms) opens its own page.
+  document.open(); document.write(html); document.close();
+}).catch(function () { location.replace(app); });
+</script></head><body></body></html>
